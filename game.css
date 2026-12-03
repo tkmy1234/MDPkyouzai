@@ -381,12 +381,58 @@ output {
   }
 }
 
-.content {
-    display: flex;
-    text-align: center;
+/* =========================================
+   7. 体験コンテンツ誘導セクション（index準拠）
+   ========================================= */
+.game-exp-heading {
+  position: relative;
+  padding-bottom: 10px;
 }
 
-.contentA,
-.contentB {
-    width: 50%;
+.game-exp-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #6283C2,
+    #6283C2 2px,
+    #fff 2px,
+    #fff 4px
+  );
+}
+
+.game-content {
+  display: flex;
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.game-content-a,
+.game-content-b {
+  width: 50%;
+}
+
+.game-btn {
+  display: inline-block;
+  padding: 50px 100px;
+  border-radius: 8px;
+  background: #6283C2;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.game-btn:hover {
+  background: #4F6EAA;
+}
+
+.game-btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
 }
