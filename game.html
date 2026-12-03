@@ -108,6 +108,21 @@
 
         <!-- 画面中央に〇×を表示する要素 -->
         <div id="centerMark" class="center-mark" aria-hidden="true"></div>
+
+        <!-- 実際に体験してみようセクション -->
+        <section class="game-exp-section">
+            <h2 class="game-exp-heading">実際に体験してみよう</h2>
+            <div class="game-content">
+                <div class="game-content-a">
+                    <a class="game-btn" href="./index.html">解説へ</a>
+                    <p>もう一度解説を振り返れます</p>
+                </div>
+                <div class="game-content-b">
+                    <a class="game-btn" href="./slider.html">スライダーへ</a>
+                    <p>加法混色・減法混色の違いを体験できます</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- フッター -->
@@ -286,6 +301,10 @@
 
             // ★追加：簡単モードなら1色をランダムに選んで正解値に固定・操作禁止にする
             if (isEasyMode) {
+                // まず全スライダーを0にリセット（前回の入力値を残さない）
+                RGBsliders.r.value = 0; RGBsliders.g.value = 0; RGBsliders.b.value = 0;
+                CMYsliders.c.value = 0; CMYsliders.m.value = 0; CMYsliders.y.value = 0;
+
                 const keys = ['r', 'g', 'b'];
                 fixedKey = keys[Math.floor(Math.random() * keys.length)];
 
@@ -337,23 +356,43 @@
             CMYslider.addEventListener("input", updateCMYColor);
         });
 
+        // スライダーを初期状態（または2色モードの固定状態）にリセットする関数
+        function resetSliders() {
+            // まず全スライダーを0に戻す
+            RGBsliders.r.value = 0;
+            RGBsliders.g.value = 0;
+            RGBsliders.b.value = 0;
+            CMYsliders.c.value = 0;
+            CMYsliders.m.value = 0;
+            CMYsliders.y.value = 0;
+
+            // 2色モード中の場合は、固定されている色だけ正解値に戻す
+            if (isEasyMode) {
+                RGBsliders[fixedKey].value = target[fixedKey];
+                const cmyKey = fixedKey === 'r' ? 'c' : fixedKey === 'g' ? 'm' : 'y';
+                CMYsliders[cmyKey].value = target[cmyKey];
+            }
+
+            // 表示テキスト（%やRGB/CMY値）とCSS変数を最新状態に反映
+            updateRGBColor();
+            updateCMYColor();
+        }
+
         // RGB / CMY パネル切り替えボタンの処理
         btnRgb.addEventListener("click", () => {
-            // ボタンのアクティブ状態を切り替え
             btnRgb.classList.add("active");
             btnCmy.classList.remove("active");
-            // パネルの表示を切り替え
             rgbPanel.classList.add("active");
             cmyPanel.classList.remove("active");
+            resetSliders();
         });
 
         btnCmy.addEventListener("click", () => {
-            // ボタンのアクティブ状態を切り替え
             btnCmy.classList.add("active");
             btnRgb.classList.remove("active");
-            // パネルの表示を切り替え
             cmyPanel.classList.add("active");
             rgbPanel.classList.remove("active");
+            resetSliders();
         });
 
         // 難易度切り替えボタンの処理

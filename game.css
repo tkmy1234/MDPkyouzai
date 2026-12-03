@@ -380,3 +380,70 @@ output {
     transform: translate(-50%, -50%) scale(0.95);
   }
 }
+
+/* =========================================
+   7. 体験コンテンツ誘導セクション（index準拠）
+   ========================================= */
+.game-exp-heading {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.game-exp-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #6283C2,
+    #6283C2 2px,
+    #fff 2px,
+    #fff 4px
+  );
+}
+
+.game-content {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.game-content-a,
+.game-content-b {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;         /* 文言が変わっても横幅を完全統一 */
+  min-height: 120px;    /* 高さも統一（indexに近いボリューム感） */
+  padding: 20px 24px;   /* 文字がはみ出さないよう左右余白を調整 */
+  border-radius: 8px;
+  background: #6283C2;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.4;
+  box-sizing: border-box;
+  transition: background-color 0.2s;
+}
+
+.game-btn:hover {
+  background: #4F6EAA;
+}
+
+.game-btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
