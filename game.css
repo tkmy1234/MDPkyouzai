@@ -380,3 +380,13 @@ output {
     transform: translate(-50%, -50%) scale(0.95);
   }
 }
+
+.content {
+    display: flex;
+    text-align: center;
+}
+
+.contentA,
+.contentB {
+    width: 50%;
+}
