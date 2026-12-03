@@ -407,6 +407,7 @@ output {
 
 .game-content {
   display: flex;
+  justify-content: center;
   text-align: center;
   margin-top: 24px;
   margin-bottom: 24px;
@@ -415,16 +416,26 @@ output {
 .game-content-a,
 .game-content-b {
   width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .game-btn {
-  display: inline-block;
-  padding: 50px 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;         /* 文言が変わっても横幅を完全統一 */
+  min-height: 120px;    /* 高さも統一（indexに近いボリューム感） */
+  padding: 20px 24px;   /* 文字がはみ出さないよう左右余白を調整 */
   border-radius: 8px;
   background: #6283C2;
   color: #fff;
   font-weight: 600;
   text-decoration: none;
+  text-align: center;
+  line-height: 1.4;
+  box-sizing: border-box;
   transition: background-color 0.2s;
 }
 
