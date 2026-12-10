@@ -31,9 +31,9 @@ body {
 
 /* メイン部分の横幅を画面内に収める */
 #main {
-  width: 100%;
-  max-width: 100%;
-  padding: 0 5px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 40px;
 }
 
 /* メインレイアウト */
@@ -423,8 +423,8 @@ footer p {
 }
 
 .main {
-    padding: 10px 20px;
-    margin-left: 20px;
+    padding: 10px 40px;
+    margin-left: 0px;
 }
 
 .next-page-h2 {
@@ -452,13 +452,15 @@ footer p {
 }
 
 .btn {
-    display: inline-block;
-    padding: 50px 100px;
-    border-radius: 8px;
-    background: #6283C2;
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
+  display: inline-block;
+  width: 300px;
+  padding: 50px 0;
+  border-radius: 8px;
+  background: #6283C2;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
 }
 
 .btn:hover {
@@ -469,3 +471,4 @@ footer p {
     outline: 3px solid #f59e0b;
     outline-offset: 2px;
 }
+
