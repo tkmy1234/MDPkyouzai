@@ -206,11 +206,11 @@ button {
 
 /* テーマ（指示文） */
 .theme {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-weight: bold;
     white-space: normal;
     overflow-wrap: break-word;
-     margin: 0 0 4px;  
+    margin: 0 0 0 7px;
 }
 
 /* ガイド文（▼をクリックの案内） */
@@ -218,7 +218,9 @@ button {
     font-size: 0.85rem;
     color: #444;
     line-height: 1.3;
-    margin: 0 0 6px;
+    min-height: 1.2rem;
+    margin: 0 0 10px;
+    padding-top: 0;
 }
 
 /* 解説カード */
@@ -470,5 +472,20 @@ footer p {
 .btn:focus-visible {
     outline: 3px solid #f59e0b;
     outline-offset: 2px;
+}
+
+/* テーマをRGB・CMYの上に配置 */
+#main > .theme {
+    margin: 15px 0 0 7px;
+}
+
+/* RGB・CMYの見出しとガイド文の高さを揃える */
+.guide-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #000;
+    line-height: 1.3;
+    margin: 0 0 10px;
+    transform: translateY(5px);
 }
 
