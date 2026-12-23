@@ -26,9 +26,10 @@ header p {
 }
 
 main {
-  max-width: 1200px; /* 全体の最大横幅 */
+  max-width: 1300px; /* 全体の最大横幅 */
   margin: 0 auto; /* 画面中央に配置 */
-  padding: 5px 10px;
+  padding: 10px 20px;
+  margin-left: 20px;
   box-sizing: border-box;
 }
 
@@ -164,11 +165,11 @@ footer p {
 }
 
 .viewer {
-  width: 100%;
+  width: 90%;
   margin: 20px auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  gap: 24px;
   align-items: stretch; /* 左右のカラムの高さを自動で同じにする */
   box-sizing: border-box;
 }
@@ -180,7 +181,7 @@ footer p {
 
 .app {
   background: #ffffff;
-  padding: 32px;
+  padding: 24px;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(162, 158, 158, 0.5);
   width: 100%;
@@ -275,7 +276,7 @@ output {
   font-size: 0.9rem;
   color: #ff4d6d;
   font-weight: bold;
-  margin: 0 0 12px 0;
+  margin: 0 0 8px 0;
   height: 1.2em; /* 1行分の高さを常に確保 */
   visibility: hidden; /* 最初は透明にして場所だけ残す */
 }
@@ -446,4 +447,103 @@ output {
 .game-btn:focus-visible {
   outline: 3px solid #f59e0b;
   outline-offset: 2px;
+}
+
+
+/* =========================================
+   8. 操作説明ボタン・ポップアップモーダル
+   ========================================= */
+.help-btn-area {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 32px;
+}
+
+.help-btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #6283C2;
+  background-color: #ffffff;
+  border: 2px solid #6283C2;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.help-btn:hover {
+  background-color: #6283C2;
+  color: #ffffff;
+}
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.58);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  background-color: #6283C2;
+  color: #ffffff;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.modal-close-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.modal-body {
+  padding: 20px 24px;
+  line-height: 1.7;
+  color: #222222;
+}
+
+.modal-body ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.modal-body li + li {
+  margin-top: 8px;
 }
