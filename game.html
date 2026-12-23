@@ -13,7 +13,7 @@
     <main>
         <!-- タイトル行とRGB/CMY切り替えボタン -->
         <div class="title-mode-row">
-            <h1>色あてゲーム</h1>
+            <h2>色あてゲーム</h2>
             <div class="mode-buttons">
                 <button id="btnRgb" class="small-btn tab-btn active">加法混色(RGB)</button>
                 <button id="btnCmy" class="small-btn tab-btn">減法混色(CMY)</button>
@@ -22,7 +22,7 @@
 
         <!-- 問題文と難易度切り替えボタン -->
         <div class="title-mode-row">
-            <h2>問題:下の「お題の色」と同じになるようにスライダーを動かそう</h2>
+            <h3>問題:下の「お題の色」と同じになるようにスライダーを動かそう</h3>
             <div class="difficulty-row">
                 <button id="btnNormal" class="small-btn diff-btn active">3色モード</button>
                 <button id="btnEasy" class="small-btn diff-btn">2色モード</button>
@@ -46,7 +46,7 @@
             <div class="app-right-container">
                 <!-- 加法混色パネル -->
                 <div class="app panel active" id="rgbPanel">
-                    <h3>あなたの作った色</h3>
+                    <h3>作成した色</h3>
                     <div class="color-box mixed-RGB-color-box"></div>
                     <div class="rgb-panel">
                         <label class="slider-row R" for="Rrange">
@@ -54,21 +54,21 @@
                             <output id="RValue" for="Rrange">0%</output>
                         </label>
                         <input type="range" id="Rrange" class="Rrange" min="0" max="100" value="0" step="10">
-                        <p class="hint-text" id="hintR">正解の赤: <span class="correct-val">--%</span></p>
+                        <p class="hint-text" id="hintR">正解の値: <span class="correct-val">--%</span></p>
 
                         <label class="slider-row G" for="Grange">
                             <span id="labelG">G 緑</span>
                             <output id="GValue" for="Grange">0%</output>
                         </label>
                         <input type="range" id="Grange" class="Grange" min="0" max="100" value="0" step="10">
-                        <p class="hint-text" id="hintG">正解の緑: <span class="correct-val">--%</span></p>
+                        <p class="hint-text" id="hintG">正解の値: <span class="correct-val">--%</span></p>
 
                         <label class="slider-row B" for="Brange">
                             <span id="labelB">B 青</span>
                             <output id="BValue" for="Brange">0%</output>
                         </label>
                         <input type="range" id="Brange" class="Brange" min="0" max="100" value="0" step="10">
-                        <p class="hint-text" id="hintB">正解の青: <span class="correct-val">--%</span></p>
+                        <p class="hint-text" id="hintB">正解の値: <span class="correct-val">--%</span></p>
 
                         <p class="rgb-readout">RGB(<span id="rgbText">0,0,0</span>)</p>
                     </div>
@@ -76,7 +76,7 @@
 
                 <!-- 減法混色パネル -->
                 <div class="app panel" id="cmyPanel">
-                    <h3>あなたの作った色</h3>
+                    <h3>作成した色</h3>
                     <div class="color-box mixed-CMY-color-box"></div>
                     <div class="cmy-panel">
                         <label class="slider-row C" for="Crange">
@@ -84,21 +84,21 @@
                             <output id="CValue" for="Crange">0%</output>
                         </label>
                         <input type="range" id="Crange" class="Crange" min="0" max="100" value="0" step="10">
-                        <p class="hint-text" id="hintC">正解のシアン: <span class="correct-val">--%</span></p>
+                        <p class="hint-text" id="hintC">正解の値: <span class="correct-val">--%</span></p>
 
                         <label class="slider-row M" for="Mrange">
                             <span id="labelM">M マゼンタ</span>
                             <output id="MValue" for="Mrange">0%</output>
                         </label>
                         <input type="range" id="Mrange" class="Mrange" min="0" max="100" value="0" step="10">
-                        <p class="hint-text" id="hintM">正解のマゼンタ: <span class="correct-val">--%</span></p>
+                        <p class="hint-text" id="hintM">正解の値: <span class="correct-val">--%</span></p>
 
                         <label class="slider-row Y" for="Yrange">
                             <span id="labelY">Y イエロー</span>
                             <output id="YValue" for="Yrange">0%</output>
                         </label>
                         <input type="range" id="Yrange" class="Yrange" min="0" max="100" value="0" step="10">
-                        <p class="hint-text" id="hintY">正解のイエロー: <span class="correct-val">--%</span></p>
+                        <p class="hint-text" id="hintY">正解の値: <span class="correct-val">--%</span></p>
 
                         <p class="cmy-readout">CMY(<span id="cmyText">0,0,0</span>)</p>
                     </div>
@@ -109,7 +109,33 @@
         <!-- 画面中央に〇×を表示する要素 -->
         <div id="centerMark" class="center-mark" aria-hidden="true"></div>
 
-        <!-- 実際に体験してみようセクション -->
+        <!-- 操作説明ボタン（下部） -->
+            <div class="help-btn-area">
+                <button type="button" id="openHelpBtn" class="help-btn">操作説明を見る</button>
+            </div>
+
+        <!-- 操作説明ポップアップ（画面全体オーバーレイ） -->
+        <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" aria-hidden="true">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h2 id="helpModalTitle">操作説明</h2>
+                    <button type="button" id="closeHelpBtn" class="modal-close-btn" aria-label="閉じる">×</button>
+                </div>
+                <div class="modal-body">
+                    <ul>
+                        <li><strong>お題の色を確認：</strong>左側の「【お題の色】」と同じ色になるように、右側のスライダーを動かします。</li>
+                        <li><strong>混色モード切替：</strong>上部のボタンで「加法混色(RGB)」と「減法混色(CMY)」を切り替えられます。</li>
+                        <li><strong>難易度切替：</strong>「3色モード」と「2色モード（1色固定）」を選べます。</li>
+                        <li><strong>回答とヒント：</strong>「回答する」を押すと正誤判定され、不正解の場合は各スライダーの下に正解の割合が表示されます。</li>
+                        <li><strong>次の問題：</strong>正解すると表示される「次の問題へ進む」から次の問題へ移れます。</li>
+                    </ul>
+                    <div class="modal-footer-actions">
+                        <button type="button" id="startTutorialBtn" class="tutorial-start-btn">チュートリアルを始める</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <section class="game-exp-section">
             <h2 class="game-exp-heading">他のページへ移動する</h2>
             <div class="game-content">
@@ -124,6 +150,18 @@
             </div>
         </section>
     </main>
+
+    <div id="tutorialBar" class="tutorial-bar" aria-live="polite" hidden>
+            <div class="tutorial-bar-meta">
+                <span id="tutorialStepBadge" class="tutorial-badge">STEP 1 / 5</span>
+                <p id="tutorialText" class="tutorial-text"></p>
+            </div>
+            <div class="tutorial-bar-actions">
+                <button type="button" id="prevTutorialBtn" class="tutorial-nav-btn">戻る</button>
+                <button type="button" id="nextTutorialBtn" class="tutorial-nav-btn primary">次へ</button>
+                <button type="button" id="exitTutorialBtn" class="tutorial-nav-btn ghost">終了</button>
+            </div>
+    </div>
 
     <!-- フッター -->
     <footer>
@@ -473,6 +511,132 @@
            ========================================= */
         // 最初の問題を生成
         generateNewQuestion();
+
+
+        const openHelpBtn = document.querySelector("#openHelpBtn");
+        const closeHelpBtn = document.querySelector("#closeHelpBtn");
+        const helpModal = document.querySelector("#helpModal");
+
+        function openHelpModal() {
+            helpModal.classList.add("is-open");
+            helpModal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeHelpModal() {
+            helpModal.classList.remove("is-open");
+            helpModal.setAttribute("aria-hidden", "true");
+        }
+
+        openHelpBtn.addEventListener("click", openHelpModal);
+        closeHelpBtn.addEventListener("click", closeHelpModal);
+
+        // 背景クリックで閉じる
+        helpModal.addEventListener("click", (e) => {
+            if (e.target === helpModal) {
+                closeHelpModal();
+            }
+        });
+
+        // Escキーで閉じる
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && helpModal.classList.contains("is-open")) {
+                closeHelpModal();
+            }
+        });
+
+
+
+        const startTutorialBtn = document.querySelector("#startTutorialBtn");
+        const tutorialBar = document.querySelector("#tutorialBar");
+        const tutorialStepBadge = document.querySelector("#tutorialStepBadge");
+        const tutorialText = document.querySelector("#tutorialText");
+        const prevTutorialBtn = document.querySelector("#prevTutorialBtn");
+        const nextTutorialBtn = document.querySelector("#nextTutorialBtn");
+        const exitTutorialBtn = document.querySelector("#exitTutorialBtn");
+
+        const tutorialSteps = [
+            {
+                selector: ".mode-buttons",
+                text: "まずは「加法混色(RGB)」か「減法混色(CMY)」を選びます。",
+                onEnter: () => btnRgb.click()
+            },
+            {
+                selector: ".difficulty-row",
+                text: "迷ったら「2色モード（1色固定）」から試すのがおすすめです。"
+            },
+            {
+                selector: "#targetBox",
+                text: "左側の「【お題の色】」を確認します。"
+            },
+            {
+                selector: ".app-right-container",
+                text: "右側のスライダーを動かして、お題と同じ色を作ります。"
+            },
+            {
+                selector: "#submitBtn",
+                text: "色が合ったら「回答する」を押しましょう。不正解でもヒントが出ます。"
+            }
+        ];
+
+        let tutorialIndex = -1;
+        let currentHighlightedEl = null;
+
+        function clearTutorialHighlight() {
+            if (currentHighlightedEl) {
+                currentHighlightedEl.classList.remove("tutorial-highlight");
+                currentHighlightedEl = null;
+            }
+        }
+
+        function renderTutorialStep(index) {
+            clearTutorialHighlight();
+            tutorialIndex = index;
+
+            const step = tutorialSteps[tutorialIndex];
+            if (typeof step.onEnter === "function") {
+                step.onEnter();
+            }
+
+            const targetEl = document.querySelector(step.selector);
+            if (targetEl) {
+                targetEl.classList.add("tutorial-highlight");
+                targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                currentHighlightedEl = targetEl;
+            }
+
+            tutorialStepBadge.textContent = `STEP ${tutorialIndex + 1} / ${tutorialSteps.length}`;
+            tutorialText.textContent = step.text;
+            prevTutorialBtn.disabled = tutorialIndex === 0;
+            nextTutorialBtn.textContent = tutorialIndex === tutorialSteps.length - 1 ? "完了" : "次へ";
+            tutorialBar.hidden = false;
+        }
+
+        function stopTutorial() {
+            clearTutorialHighlight();
+            tutorialIndex = -1;
+            tutorialBar.hidden = true;
+        }
+
+        startTutorialBtn.addEventListener("click", () => {
+            closeHelpModal();
+            renderTutorialStep(0);
+        });
+
+        prevTutorialBtn.addEventListener("click", () => {
+            if (tutorialIndex > 0) {
+                renderTutorialStep(tutorialIndex - 1);
+            }
+        });
+
+        nextTutorialBtn.addEventListener("click", () => {
+            if (tutorialIndex < tutorialSteps.length - 1) {
+                renderTutorialStep(tutorialIndex + 1);
+            } else {
+                stopTutorial();
+            }
+        });
+
+        exitTutorialBtn.addEventListener("click", stopTutorial);
     </script>
 </body>
 </html>
