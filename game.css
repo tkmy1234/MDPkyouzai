@@ -547,3 +547,114 @@ output {
 .modal-body li + li {
   margin-top: 8px;
 }
+
+
+
+/* ポップアップ内のチュートリアル導線 */
+.modal-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tutorial-start-btn {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #2ec4b6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tutorial-start-btn:hover {
+  background-color: #259d92;
+}
+
+/* チュートリアル中のハイライト */
+.tutorial-highlight {
+  position: relative;
+  z-index: 1500;
+  outline: 4px solid #f59e0b;
+  outline-offset: 4px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.45);
+}
+
+/* 画面下部のフローティングガイド */
+.tutorial-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 32px));
+  z-index: 1600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background-color: #ffffff;
+  border: 2px solid #6283C2;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+
+.tutorial-bar[hidden] {
+  display: none;
+}
+
+.tutorial-bar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tutorial-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #6283C2;
+  border-radius: 999px;
+}
+
+.tutorial-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.tutorial-bar-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tutorial-nav-btn {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 1.5px solid #6283C2;
+  background-color: #ffffff;
+  color: #6283C2;
+  cursor: pointer;
+}
+
+.tutorial-nav-btn.primary {
+  background-color: #6283C2;
+  color: #ffffff;
+}
+
+.tutorial-nav-btn.ghost {
+  border-color: #9ca3af;
+  color: #4b5563;
+}
